@@ -23,7 +23,8 @@ pub async fn protect_against_spam(mut request: Request, next: Next) -> laravel::
     }
 
     request.load_input().await?;
-    let input: Map<String, Value> = request.parse()?;
+    // `$request->all()`: the query string and the body.
+    let input: Map<String, Value> = crate::query_input::input(&request)?;
     let config = config::current();
     let result = match &config.spam_protection {
         Some(custom) => (custom.0)(&input),

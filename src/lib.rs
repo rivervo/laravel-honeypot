@@ -8,6 +8,7 @@ pub mod events;
 mod honeypot;
 mod middleware;
 mod provider;
+mod query_input;
 mod spam_protection;
 
 pub use crate::config::{CustomSpamProtection, HoneypotConfig, SpamResponder};

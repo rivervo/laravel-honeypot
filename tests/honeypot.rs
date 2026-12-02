@@ -113,6 +113,25 @@ async fn requests_that_post_the_honeypot_name_field_with_content_do_not_succeed(
     events.assert_dispatched_times::<SpamDetected>(2);
 }
 
+/// PHP checks `$request->all()`, which holds the query string too.
+#[laravel::test(app = create)]
+async fn honeypot_fields_in_the_query_string_of_a_post_are_checked(app: Application) {
+    let events = laravel::event::fake();
+    let response = app
+        .post("/api/test?my_name=value")
+        .form(Vec::<(String, String)>::new())
+        .await;
+    response.assert_ok();
+    assert_eq!(response.text(), "", "The request unexpectedly passed spam protection.");
+    events.assert_dispatched_times::<SpamDetected>(1);
+
+    app.post("/api/test?my_name=value")
+        .form([field("my_name", ""), field("valid_from", &valid_from(0))])
+        .await
+        .assert_ok()
+        .assert_see("ok");
+}
+
 #[laravel::test(app = create_disabled)]
 async fn requests_will_always_succeed_when_the_package_is_not_enabled(app: Application) {
     passes(&app, vec![field("my_name", "value")]).await;
