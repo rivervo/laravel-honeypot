@@ -1,0 +1,18 @@
+{% if enabled %}
+    {% if with_csp %}
+        <style nonce="{{ csp_nonce() }}">#{{ name_field_name }}_wrap { display: none; }</style>
+    {% endif %}
+    <div id="{{ name_field_name }}_wrap" {% if not with_csp %}style="display: none" {% endif %}aria-hidden="true">
+        <input id="{{ name_field_name }}"
+               name="{{ name_field_name }}"
+               type="text"
+               value=""
+               autocomplete="nope"
+               tabindex="-1">
+        <input name="{{ valid_from_field_name }}"
+               type="text"
+               value="{{ encrypted_valid_from }}"
+               autocomplete="off"
+               tabindex="-1">
+    </div>
+{% endif %}
