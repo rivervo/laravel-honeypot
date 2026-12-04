@@ -4,6 +4,10 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-04
+
+- Requires laravel-rust 0.2. Its `laravel::db::migrations!` macro is now declared at module level (`laravel::db::migrations!(fn migrations = "...");`), so applications on laravel-rust 0.1 stay on the previous release.
+
 ## 0.1.1 — 2026-12-02
 
 - Fixed: `protect_against_spam` checked only the body input; it now checks the query string and the body, as PHP's `$request->all()` does, so honeypot fields sent in the URL of a `POST` are caught.

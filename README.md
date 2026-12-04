@@ -13,7 +13,7 @@
 - [Events](#events)
 - [Testing](#testing)
 - [Differences from PHP](#differences-from-php)
-- [Not yet ported (planned for 0.2)](#not-yet-ported-planned-for-02)
+- [Not yet ported (planned for a later release)](#not-yet-ported-planned-for-a-later-release)
 - [License](#license)
 
 ## Installation
@@ -126,7 +126,7 @@ The tests port the PHP package's `ProtectAgainstSpamTest`, `HoneypotTest` and Bl
 - The responder and custom check are closures instead of classes.
 - The encrypted time uses Laravel Rust's encryption, so a form rendered by a PHP application can't be checked by a Rust one (and the other way round).
 
-## Not yet ported (planned for 0.2)
+## Not yet ported (planned for a later release)
 
 - Livewire support (`UsesSpamProtection`, `HoneypotData`): Laravel Rust has no Livewire.
 - The `@honeypot` Blade directive: use `honeypot_fields()`.
