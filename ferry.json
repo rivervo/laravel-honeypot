@@ -1,0 +1,8 @@
+{
+  "ports": "spatie/laravel-honeypot",
+  "parity": "partial",
+  "missing": [
+    "Livewire support (UsesSpamProtection, HoneypotData)",
+    "@honeypot Blade directive"
+  ]
+}
